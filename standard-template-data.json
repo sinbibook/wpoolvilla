@@ -1,7 +1,7 @@
 {
   "metadata": {
-    "version": "1.57.0",
-    "generatedAt": "2026-12-11T02:34:11.818175171Z",
+    "version": "1.58.0",
+    "generatedAt": "2026-12-11T02:41:51.631303983Z",
     "templateType": "fullpage_scroll",
     "propertyId": "a0c6c135-924b-4627-bc31-303bbded79a2",
     "homepageId": "5c3c5977-6247-4e43-a07f-c82001f9553f"
@@ -3754,8 +3754,8 @@
                 "title": " ",
                 "images": [
                   {
-                    "id": "6882dd6c-2171-455d-8bf1-6489147c95d0",
-                    "url": "https://jlnjajtcnyqupfaqjerz.supabase.co/storage/v1/object/public/app-images/homepage/5c3c5977-6247-4e43-a07f-c82001f9553f/index_closing/1774851264248-vng7zjqksb.jpg",
+                    "id": "01a262fa-5668-77a9-86e9-ecb8970c818e",
+                    "url": "https://jlnjajtcnyqupfaqjerz.supabase.co/storage/v1/object/public/app-images/homepage/5c3c5977-6247-4e43-a07f-c82001f9553f/index_closing/1796956902346-iny9jrwwl0.jpg",
                     "sortOrder": 0,
                     "description": "",
                     "isSelected": true,
@@ -3770,8 +3770,8 @@
                 "title": "프리미엄 오션뷰 풀빌라",
                 "images": [
                   {
-                    "id": "484f7890-b27c-491c-a0ca-7c32bcc52cdd",
-                    "url": "https://jlnjajtcnyqupfaqjerz.supabase.co/storage/v1/object/public/app-images/homepage/5c3c5977-6247-4e43-a07f-c82001f9553f/index_essence/1774851264248-0uxq4mga30za.jpg",
+                    "id": "01a262fa-5658-7aff-b6d2-9f1744a3b6b2",
+                    "url": "https://jlnjajtcnyqupfaqjerz.supabase.co/storage/v1/object/public/app-images/homepage/5c3c5977-6247-4e43-a07f-c82001f9553f/index_essence/1796956902373-w019mgxl6w.jpg",
                     "sortOrder": 0,
                     "description": "",
                     "isSelected": true,
@@ -3786,50 +3786,50 @@
                 "title": "GALLERY",
                 "images": [
                   {
-                    "id": "b8985aeb-6371-4dfb-a366-e7eea9a9ff7c",
-                    "url": "https://jlnjajtcnyqupfaqjerz.supabase.co/storage/v1/object/public/app-images/homepage/5c3c5977-6247-4e43-a07f-c82001f9553f/index_gallery/1774851264248-8op0sp09f5h.jpg",
+                    "id": "01a262fa-5669-7ecb-879e-64b3edb88041",
+                    "url": "https://jlnjajtcnyqupfaqjerz.supabase.co/storage/v1/object/public/app-images/homepage/5c3c5977-6247-4e43-a07f-c82001f9553f/index_gallery/1796956902373-p4kz0ftydc.jpg",
                     "sortOrder": 0,
-                    "description": "개별 수영장",
+                    "description": "프라이빗풀",
                     "isSelected": true,
                     "blockId": null
                   },
                   {
-                    "id": "097ba19b-7ca5-4551-ac28-b8606e6464b3",
-                    "url": "https://jlnjajtcnyqupfaqjerz.supabase.co/storage/v1/object/public/app-images/homepage/5c3c5977-6247-4e43-a07f-c82001f9553f/index_gallery/1774851264248-xk5vhvizexm.jpg",
+                    "id": "01a262fa-5685-7594-a60b-76d979f6dfdd",
+                    "url": "https://jlnjajtcnyqupfaqjerz.supabase.co/storage/v1/object/public/app-images/homepage/5c3c5977-6247-4e43-a07f-c82001f9553f/index_gallery/1796956902403-t3ogm58utz.jpg",
                     "sortOrder": 1,
-                    "description": "개별 테라스",
+                    "description": "개별 스파",
                     "isSelected": true,
                     "blockId": null
                   },
                   {
-                    "id": "f936a5b2-8c44-4302-ac9d-64864a83d577",
-                    "url": "https://jlnjajtcnyqupfaqjerz.supabase.co/storage/v1/object/public/app-images/homepage/5c3c5977-6247-4e43-a07f-c82001f9553f/index_gallery/1774851264248-mj3kszp21x.jpg",
+                    "id": "01a262fa-5679-71c2-99f9-69c090d92ab3",
+                    "url": "https://jlnjajtcnyqupfaqjerz.supabase.co/storage/v1/object/public/app-images/homepage/5c3c5977-6247-4e43-a07f-c82001f9553f/index_gallery/1796956902406-bc4lhn7472.jpg",
                     "sortOrder": 2,
-                    "description": "단독 풀빌라",
+                    "description": "반려견 동반",
                     "isSelected": true,
                     "blockId": null
                   },
                   {
-                    "id": "504a6dee-b1ea-4f68-bf1f-732aa415745b",
-                    "url": "https://jlnjajtcnyqupfaqjerz.supabase.co/storage/v1/object/public/app-images/homepage/5c3c5977-6247-4e43-a07f-c82001f9553f/index_gallery/1774851727996-2lhbiypapva.jpg",
+                    "id": "01a262fa-568b-7361-9062-229cdcd0c189",
+                    "url": "https://jlnjajtcnyqupfaqjerz.supabase.co/storage/v1/object/public/app-images/homepage/5c3c5977-6247-4e43-a07f-c82001f9553f/index_gallery/1796956902408-yg751m4ln4.jpg",
                     "sortOrder": 3,
-                    "description": "객실 내부",
+                    "description": "프라이빗 다이닝",
+                    "isSelected": true,
+                    "blockId": null
+                  },
+                  {
+                    "id": "01a262fa-5663-7b00-92cb-348bcdc7554e",
+                    "url": "https://jlnjajtcnyqupfaqjerz.supabase.co/storage/v1/object/public/app-images/homepage/5c3c5977-6247-4e43-a07f-c82001f9553f/index_gallery/1796956902363-317pjpip9c.jpg",
+                    "sortOrder": 4,
+                    "description": "오션뷰 루프탑",
                     "isSelected": true,
                     "blockId": null
                   },
                   {
                     "id": "4b7cde25-85c6-4b95-8228-f065a9e20de2",
                     "url": "https://jlnjajtcnyqupfaqjerz.supabase.co/storage/v1/object/public/app-images/homepage/5c3c5977-6247-4e43-a07f-c82001f9553f/index_gallery/1774851727996-81jriel28c5.jpg",
-                    "sortOrder": 4,
-                    "description": "루프탑 수영장",
-                    "isSelected": true,
-                    "blockId": null
-                  },
-                  {
-                    "id": "665e57c2-ef31-4990-ac47-9b9e4d6ac2cc",
-                    "url": "https://jlnjajtcnyqupfaqjerz.supabase.co/storage/v1/object/public/app-images/homepage/5c3c5977-6247-4e43-a07f-c82001f9553f/index_gallery/1774853124747-hm100mamxpn.jpg",
                     "sortOrder": 5,
-                    "description": "Spa",
+                    "description": "루프탑 수영장",
                     "isSelected": true,
                     "blockId": null
                   }
@@ -3842,24 +3842,24 @@
                 "title": "W’s Specials",
                 "images": [
                   {
-                    "id": "a21010b8-0394-42d1-ad19-126816c0ef5d",
-                    "url": "https://jlnjajtcnyqupfaqjerz.supabase.co/storage/v1/object/public/app-images/homepage/5c3c5977-6247-4e43-a07f-c82001f9553f/index_signature/1774851264248-y79flgbvl2.jpg",
+                    "id": "01a262fa-5573-7547-b85c-6db2273e5da2",
+                    "url": "https://jlnjajtcnyqupfaqjerz.supabase.co/storage/v1/object/public/app-images/homepage/5c3c5977-6247-4e43-a07f-c82001f9553f/index_signature/1796956902344-qfxk8x915i.jpg",
                     "sortOrder": 0,
                     "description": "",
                     "isSelected": true,
                     "blockId": null
                   },
                   {
-                    "id": "85cce0da-c18b-4cd9-9cfc-040eac281ba0",
-                    "url": "https://jlnjajtcnyqupfaqjerz.supabase.co/storage/v1/object/public/app-images/homepage/5c3c5977-6247-4e43-a07f-c82001f9553f/index_signature/1774851264248-f35d11oyddv.jpg",
+                    "id": "01a262fa-5594-7060-8e89-4f7ea5c17464",
+                    "url": "https://jlnjajtcnyqupfaqjerz.supabase.co/storage/v1/object/public/app-images/homepage/5c3c5977-6247-4e43-a07f-c82001f9553f/index_signature/1796956902360-vu5c9dsjbz.jpg",
                     "sortOrder": 1,
                     "description": "",
                     "isSelected": true,
                     "blockId": null
                   },
                   {
-                    "id": "e84e2056-3d7a-4247-b2a9-c249e230b617",
-                    "url": "https://jlnjajtcnyqupfaqjerz.supabase.co/storage/v1/object/public/app-images/homepage/5c3c5977-6247-4e43-a07f-c82001f9553f/index_signature/1774851264248-alt6gi0fd8r.jpg",
+                    "id": "01a262fa-55da-7e17-a5fe-5ac94826b9e1",
+                    "url": "https://jlnjajtcnyqupfaqjerz.supabase.co/storage/v1/object/public/app-images/homepage/5c3c5977-6247-4e43-a07f-c82001f9553f/index_signature/1796956902404-yg2acv6sgz.jpg",
                     "sortOrder": 2,
                     "description": "",
                     "isSelected": true,
@@ -3868,7 +3868,7 @@
                 ],
                 "videos": [ ],
                 "mediaType": "image",
-                "description": "프라이빗풀에서 시작되는 여유로운 시간,\n하늘과 바다가 맞닿은 오션뷰 루프탑 수영장.\n오션뷰 스파와 테라스에서 즐기는 깊은 휴식과\n밤이 더해지는 바베큐 파티까지.\n\n머무는 하루가 특별해지는\nW만의 순간을 경험하세요."
+                "description": "프라이빗풀에서 시작되는 여유로운 시간,\n오션뷰 스파와 테라스에서 즐기는 깊은 휴식과\n밤이 더해지는 바베큐 파티까지.\n\n머무는 하루가 특별해지는\nW만의 순간을 경험하세요."
               }
             }
           ]
