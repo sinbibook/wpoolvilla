@@ -413,6 +413,37 @@ class HeaderFooterMapper extends BaseDataMapper {
     }
 
     /**
+     * Footer 농어촌민박사업자 이미지 매핑
+     * MAPPER: homepage.customFields.footer.ruralStayMarks (최대 세 장, 단일 ruralStayMark 호환) → [data-footer-rural-stay-mark] (로고 아래, 전화번호 위)
+     * 이미지가 있을 때만 노출하고, 없으면 숨겨 기존 푸터와 같다.
+     * 프리뷰는 같은 페이지에서 다시 매핑하므로 매번 표시 상태를 되돌린다.
+     */
+    mapFooterRuralStayMark() {
+        const footer = this.safeGet(this.data, 'homepage.customFields.footer') || {};
+        const marks = Array.isArray(footer.ruralStayMarks)
+            ? footer.ruralStayMarks.slice(0, 3)
+            : [footer.ruralStayMark];
+        const count = marks.filter(mark => mark && mark.url).length;
+
+        document.querySelectorAll('[data-footer-rural-stay-mark-wrap]').forEach(wrap => {
+            wrap.style.display = count ? '' : 'none';
+            wrap.querySelectorAll('[data-footer-rural-stay-mark]').forEach((img, index) => {
+                const mark = marks[index];
+                const url = mark && mark.url ? String(mark.url) : '';
+                img.style.display = url ? 'inline-block' : 'none';
+                img.style.maxWidth = count > 1 ? 'calc((100% - ' + 12 * (count - 1) + 'px) / ' + count + ')' : '';
+                img.style.marginLeft = url && marks.slice(0, index).some(function (prev) { return prev && prev.url; }) ? '12px' : '';
+                if (!url) {
+                    img.removeAttribute('src');
+                    return;
+                }
+                img.src = url;
+                img.alt = (mark.description && String(mark.description).trim()) || '농어촌민박사업자';
+            });
+        });
+    }
+
+    /**
      * Footer 사업자 정보 매핑
      */
     mapFooterInfo() {
@@ -473,7 +504,10 @@ class HeaderFooterMapper extends BaseDataMapper {
         const copyrightElement = this.safeSelect('[data-footer-copyright]');
         if (copyrightElement) {
             const currentYear = new Date().getFullYear();
-            copyrightElement.innerHTML = `<a href="https://sinbibook.com" target="_blank" style="color: inherit; text-decoration: none;">© ${currentYear} 신비서. All rights reserved.</a>`;
+            // property.tripProviderName(Trip11 공급자명) 이 있으면 그 이름으로, 없으면 기존 '신비서'
+            // innerHTML 에 들어가므로 태그로 해석될 문자는 제거한다
+            const provider = String(this.safeGet(this.data, 'property.tripProviderName') || '').trim().replace(/[&<>"]/g, '') || '신비서';
+            copyrightElement.innerHTML = `<a href="https://sinbibook.com" target="_blank" style="color: inherit; text-decoration: none;">© ${currentYear} ${provider}. All rights reserved.</a>`;
         }
     }
 
@@ -609,6 +643,26 @@ class HeaderFooterMapper extends BaseDataMapper {
         }
     }
 
+    /** 푸터 실시간 달력: HTTP(S) 링크만 새 탭으로 연결하고 없으면 숨긴다. */
+    mapFooterCalendar() {
+        const raw = this.safeGet(this.data, 'homepage.customFields.footer.calendarUrl');
+        const value = typeof raw === 'string' ? raw.trim() : '';
+        let valid = false;
+        if (/^https?:\/\//i.test(value)) {
+            try {
+                const parsed = new URL(value);
+                valid = (parsed.protocol === 'http:' || parsed.protocol === 'https:') && !!parsed.hostname;
+            } catch (error) {
+                valid = false;
+            }
+        }
+        document.querySelectorAll('[data-footer-calendar-link]').forEach(link => {
+            link.style.display = valid ? '' : 'none';
+            if (valid) link.setAttribute('href', value);
+            else link.removeAttribute('href');
+        });
+    }
+
     /**
      * Footer 전체 매핑 실행
      */
@@ -618,8 +672,11 @@ class HeaderFooterMapper extends BaseDataMapper {
             return;
         }
 
+        this.mapFooterCalendar();
+
         // Footer 매핑
         this.mapFooterLogo();
+        this.mapFooterRuralStayMark();
         this.mapFooterInfo();
         this.mapFooterMenus();
         this.mapFooterSocialLinks();
@@ -635,6 +692,11 @@ class HeaderFooterMapper extends BaseDataMapper {
         if (!this.isDataLoaded) {
             console.error('Cannot map header/footer: data not loaded');
             return;
+        }
+
+        // 우측 하단 예약하기 · 상담하기 (js/trip-float-buttons.js, 전 template-* 공통)
+        if (window.TripFloatButtons) {
+            window.TripFloatButtons.render(this.data.property || {});
         }
 
         // 동시에 실행

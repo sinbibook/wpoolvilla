@@ -209,16 +209,36 @@ class FacilityMapper extends BaseDataMapper {
         const descriptionContainer = this.safeSelect('[data-facility-detail-description]');
         if (!descriptionContainer) return;
 
-        // CUSTOM FIELD 우선, 없으면 시스템 데이터
+        // 설명: CUSTOM FIELD 우선, 없으면 시설 설명(시스템 데이터)
+        // 그 아래에 시설 이용안내(usageGuide — 블록정보에서 들어온다)를 붙인다.
+        // 시설 설명은 비우고 이용안내만 채운 숙소가 많다(양평 솔베르크 개별수영장 · 스파 2026-12-08)
+        // — 예전엔 이용안내를 안 읽어 "상세 설명이 준비 중입니다" 가 떴다.
         const facilityPageData = this.getCurrentFacilityPageData();
         const heroDescription = facilityPageData?.sections?.[0]?.hero?.description;
-        const description = heroDescription || facility.description;
+        const description = this._joinBodyGuide(
+            heroDescription || facility.description,
+            facility.usageGuide
+        );
 
         if (description) {
             descriptionContainer.innerHTML = this._formatTextWithLineBreaks(description);
         } else {
             descriptionContainer.innerHTML = `<p>${facility.name} 상세 설명이 준비 중입니다.</p>`;
         }
+    }
+
+    /**
+     * 설명 + 이용안내를 빈 줄 하나로 잇는다. 한쪽이 다른 쪽을 (공백 무시하고) 품고 있으면 긴 쪽만 쓴다
+     * — 직원이 이용안내를 설명 칸에 그대로 붙여 둔 경우 같은 글이 두 번 나오지 않게.
+     */
+    _joinBodyGuide(body, guide) {
+        const b = this._isEmptyValue(body) ? '' : String(body).trim();
+        const g = this._isEmptyValue(guide) ? '' : String(guide).trim();
+        if (!b || !g) return b || g;
+        const norm = (v) => v.replace(/\s+/g, '');
+        if (norm(b).includes(norm(g))) return b;
+        if (norm(g).includes(norm(b))) return g;
+        return `${b}\n\n${g}`;
     }
 
     /**
