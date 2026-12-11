@@ -564,22 +564,6 @@ body.dark-section-active .ybs-booking-btn {
         max-height: 300px;
     }
 
-    /* Mobile Bottom Booking Buttons */
-    .mobile-booking-buttons {
-        position: fixed;
-        bottom: 20px;
-        left: 20px;
-        right: 20px;
-        display: flex;
-        justify-content: space-between;
-        gap: 10px;
-        z-index: 1002;
-        display: none;
-    }
-
-    .menu-overlay.active .mobile-booking-buttons {
-        display: flex;
-    }
 
     .mobile-booking-btn {
         flex: 1;

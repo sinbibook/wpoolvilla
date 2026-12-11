@@ -480,3 +480,58 @@
         display: none !important;
     }
 }
+/* ── 푸터 농어촌민박사업자 이미지 (템플릿 확장) ─────────────────────
+   customFields.footer.ruralStayMark 가 있을 때만 매퍼가 노출한다(마크업 기본 숨김).
+   오른쪽 영역에서 로고 아래, 전화번호 위에 독립된 줄로 가운데 정렬해 둔다.
+   표시마크 이미지는 세로형(마크 + 신고번호 박스)이라 폭을 고정(PC 180px / 모바일 160px)하고 높이는 비율에 맡긴다.
+   신고번호 글자가 읽히도록 모바일에서도 160px 아래로 줄이지 않는다. 단 여러 장(최대 3장)은 한 줄에 두고, 칸이 모자라면 매퍼가 장마다 max-width 를 나눠 함께 줄인다. */
+.footer-rural-stay-mark-wrap {
+    display: flex;
+    justify-content: center;
+    max-width: 100%;
+}
+
+.footer-rural-stay-mark {
+    display: block;
+    width: 180px;
+    height: auto;
+    max-width: 100%;
+    object-fit: contain;
+}
+@media (max-width: 768px) {
+    .footer-rural-stay-mark {
+        width: 160px;
+    }
+}
+
+@media (max-width: 768px) {
+    /* 모바일은 오른쪽 영역 자식에 order 를 주므로 로고(order 1) 다음, 전화번호(order 2) 앞에 둔다 */
+    .footer-rural-stay-mark-wrap {
+        order: 1;
+    }
+}
+
+/* 실시간 달력: 이 푸터의 글꼴·사업자 정보 텍스트 크기와 색을 따른다. */
+[data-footer-calendar-link][data-footer-calendar-link] {
+    display: inline-flex;
+    align-items: center;
+    width: fit-content;
+    max-width: 100%;
+    box-sizing: border-box;
+    color: #333;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.5;
+    background-color: rgba(255, 255, 255, 0.95);
+    border: 1px solid currentColor;
+    border-radius: 4px;
+    padding: 6px 10px;
+    margin: 8px 0;
+    text-decoration: none;
+}
+[data-footer-calendar-link]:hover { opacity: 0.8; }
+[data-footer-calendar-link]:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+@media (max-width: 767px) {
+    [data-footer-calendar-link][data-footer-calendar-link] { font-size: 12px; }
+}

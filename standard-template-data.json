@@ -1,7 +1,7 @@
 {
   "metadata": {
-    "version": "1.56.0",
-    "generatedAt": "2026-12-11T02:33:19.066941443Z",
+    "version": "1.57.0",
+    "generatedAt": "2026-12-11T02:34:11.818175171Z",
     "templateType": "fullpage_scroll",
     "propertyId": "a0c6c135-924b-4627-bc31-303bbded79a2",
     "homepageId": "5c3c5977-6247-4e43-a07f-c82001f9553f"
@@ -27,6 +27,9 @@
     "domain": "wpoolvilla.kr",
     "realtimeBookingId": "https://map.naver.com/p/entry/place/1971147527",
     "ybsId": "",
+    "tripPropertyId": "10289",
+    "partnerType": "distributor_a",
+    "tripProviderName": "(주)신비서",
     "amenities": [
       "주차장",
       "엘리베이터",
@@ -472,10 +475,7 @@
         "surrounding": [ ],
         "commonArea": [ ]
       }
-    ],
-    "tripPropertyId": "10289",
-    "partnerType": "distributor_a",
-    "tripProviderName": "(주)신비서"
+    ]
   },
   "rooms": [
     {
