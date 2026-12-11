@@ -1,7 +1,7 @@
 {
   "metadata": {
-    "version": "1.77.0",
-    "generatedAt": "2026-12-11T09:43:06.274185332Z",
+    "version": "1.78.0",
+    "generatedAt": "2026-12-11T10:08:36.243291788Z",
     "templateType": "fullpage_scroll",
     "propertyId": "a0c6c135-924b-4627-bc31-303bbded79a2",
     "homepageId": "5c3c5977-6247-4e43-a07f-c82001f9553f"
@@ -3578,8 +3578,8 @@
       {
         "logo": [
           {
-            "id": "01a2647b-7a6e-743e-8595-f739faa72147",
-            "url": "https://jlnjajtcnyqupfaqjerz.supabase.co/storage/v1/object/public/app-images/homepage/5c3c5977-6247-4e43-a07f-c82001f9553f/logo/1796982141261-j4xojjrcfk.png",
+            "id": "01a26493-6fc4-7028-9a6e-b13b470b9b61",
+            "url": "https://jlnjajtcnyqupfaqjerz.supabase.co/storage/v1/object/public/app-images/homepage/5c3c5977-6247-4e43-a07f-c82001f9553f/logo/1796983713302-p6t7ryskmn.png",
             "sortOrder": 0,
             "description": "",
             "isSelected": true,
