@@ -215,6 +215,7 @@
 }
 
 .room-number {
+    font-family: var(--font-ko-main), sans-serif;
     display: block;
     font-size: 2rem;
     font-weight: 700;
@@ -380,6 +381,7 @@
 }
 
 .detail-label {
+    font-family: var(--font-ko-main), sans-serif;
     font-size: 0.9rem;
     color: #999;
     font-weight: 500;
