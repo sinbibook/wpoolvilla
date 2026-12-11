@@ -1,12 +1,26 @@
 /* CDN Fonts */
-@import url('https://fonts.cdnfonts.com/css/noto-serif-kr');
-@import url('https://fonts.googleapis.com/css2?family=Oooh+Baby&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,300..700;1,300..700&display=swap');
+
+/* Font Faces */
+@font-face {
+  font-family: 'KccImKwonTaek';
+  src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2202@1.0/KCCImkwontaek.woff') format('woff');
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Cafe24Gowoonbam';
+  src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_twelve@1.1/Cafe24Oneprettynight.woff') format('woff');
+  font-weight: 400;
+  font-display: swap;
+}
 
 /* CSS Variables */
 :root {
-  --font-ko-main: 'Noto Serif KR', sans-serif;
-  --font-ko-sub: 'Noto Serif KR', sans-serif;
-  --font-en-main: 'Oooh Baby', sans-serif;
+  --font-ko-main: 'KccImKwonTaek', sans-serif;
+  --font-ko-sub: 'Cafe24Gowoonbam', sans-serif;
+  --font-en-main: 'Cormorant', sans-serif;
   --color-primary: #FCFCFC;
   --color-secondary: #577185;
 }
