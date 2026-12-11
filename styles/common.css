@@ -3,6 +3,7 @@
    ================================ */
 
 /* Font Face 정의는 각 HTML 페이지의 head에 CDN으로 정의됨 */
+@import url('symbol-font.css');
 
 /* Reset & Base Styles */
 * {
@@ -16,8 +17,9 @@ html {
     scroll-behavior: smooth;
 }
 
+/* 기본(설명글) = 한글 서브폰트, 타이틀(h1~h6, 타이틀 클래스) = 한글 메인폰트 */
 body {
-    font-family: var(--font-ko-main), 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto,
+    font-family: 'TemplateSymbols', var(--font-ko-sub), 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto,
                  'Helvetica Neue', 'Segoe UI', 'Apple SD Gothic Neo', 'Noto Sans KR',
                  'Malgun Gothic', sans-serif;
     font-weight: 500;
@@ -29,6 +31,7 @@ body {
 
 /* Typography */
 h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-ko-main), sans-serif;
     font-weight: 600;
     line-height: 1.2;
 }
@@ -1085,7 +1088,9 @@ body.dark-section-active.scrolled:not(.footer-visible) .scroll-to-top:hover {
 }
 
 
+/* h3 이지만 타이틀이 아니라 이미지 설명(캡션)이라 본문 폰트를 쓴다 */
 .gallery-item-title {
+    font-family: 'TemplateSymbols', var(--font-ko-sub), sans-serif;
     color: var(--color-primary);
     font-size: 0.9rem;
     font-weight: 500;

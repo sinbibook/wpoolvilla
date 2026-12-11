@@ -155,16 +155,11 @@ class MainMapper extends BaseDataMapper {
         // about 배열이 있으면 사용, 없으면 빈 배열
         const blocks = (aboutData && Array.isArray(aboutData)) ? aboutData : [];
 
-        if (blocks.length === 0) {
-            // 데이터 없으면 placeholder 블록 생성
-            const block = this.createIntroBlock({
-                title: '소개 블록 제목',
-                description: '소개 블록 설명',
-                images: null
-            });
-            introContainer.appendChild(block);
-            return;
-        }
+        // 소개 블록이 없으면 영역째 숨긴다 (빈 블록 높이만큼 여백이 생기지 않도록)
+        // 이때 글이 배너의 원형 사진(배너 위로 튀어나온다)에 붙지 않도록 no-intro 로 아래 여백을 준다
+        introContainer.style.display = blocks.length === 0 ? 'none' : '';
+        introContainer.closest('.main-about-section')?.classList.toggle('no-intro', blocks.length === 0);
+        if (blocks.length === 0) return;
 
         // 블록 생성 (sortOrder로 정렬)
         blocks

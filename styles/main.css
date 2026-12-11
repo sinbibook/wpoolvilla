@@ -13,6 +13,11 @@
     position: relative;
 }
 
+/* 소개 블록이 없을 때: 원형 사진이 배너 위로 튀어나온 높이(PC 100px · 768px 이하 25px · 480px 이하 50px) + 약 100px */
+.main-about-section.no-intro {
+    padding-bottom: 200px;
+}
+
 .main-about-section::before {
     content: '';
     position: absolute;
@@ -256,6 +261,10 @@
 
     .main-about-section {
         padding: 60px 20px;
+    }
+
+    .main-about-section.no-intro {
+        padding-bottom: 130px;
     }
 
     .main-about-section::before {
