@@ -1,7 +1,7 @@
 {
   "metadata": {
-    "version": "1.69.0",
-    "generatedAt": "2026-12-11T06:33:19.336123497Z",
+    "version": "1.70.0",
+    "generatedAt": "2026-12-11T07:33:35.230736280Z",
     "templateType": "fullpage_scroll",
     "propertyId": "a0c6c135-924b-4627-bc31-303bbded79a2",
     "homepageId": "5c3c5977-6247-4e43-a07f-c82001f9553f"
@@ -3594,19 +3594,19 @@
       {
         "logo": [
           {
-            "id": "01a262ef-9e00-7b0f-a6c5-51edbfe26433",
-            "url": "https://jlnjajtcnyqupfaqjerz.supabase.co/storage/v1/object/public/app-images/homepage/5c3c5977-6247-4e43-a07f-c82001f9553f/logo/1796956198393-mgjsyr7i48.png",
+            "id": "4c486eaf-402b-4269-a1c9-76c6e3db0553",
+            "url": "https://jlnjajtcnyqupfaqjerz.supabase.co/storage/v1/object/public/app-images/homepage/5c3c5977-6247-4e43-a07f-c82001f9553f/logo/1767331091015-y88dmzlptb.png",
             "sortOrder": 0,
             "description": "",
-            "isSelected": true,
+            "isSelected": false,
             "blockId": null
           },
           {
-            "id": "4c486eaf-402b-4269-a1c9-76c6e3db0553",
-            "url": "https://jlnjajtcnyqupfaqjerz.supabase.co/storage/v1/object/public/app-images/homepage/5c3c5977-6247-4e43-a07f-c82001f9553f/logo/1767331091015-y88dmzlptb.png",
+            "id": "01a26405-8471-7da6-8049-1952dbe823c7",
+            "url": "https://jlnjajtcnyqupfaqjerz.supabase.co/storage/v1/object/public/app-images/homepage/5c3c5977-6247-4e43-a07f-c82001f9553f/logo/1796974412576-iexul6foox.png",
             "sortOrder": 1,
             "description": "",
-            "isSelected": false,
+            "isSelected": true,
             "blockId": null
           }
         ]
@@ -4237,9 +4237,9 @@
         "font": {
           "koMain": {
             "cdn": null,
-            "key": "kccimkwontaek",
-            "woff2": "https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2202@1.0/KCCImkwontaek.woff",
-            "family": "KccImKwonTaek"
+            "key": "inkliquid",
+            "woff2": "https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_one@1.0/InkLipquid.woff",
+            "family": "InkLiquid"
           },
           "koSub": {
             "cdn": null,

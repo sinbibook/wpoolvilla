@@ -3,8 +3,8 @@
 
 /* Font Faces */
 @font-face {
-  font-family: 'KccImKwonTaek';
-  src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2202@1.0/KCCImkwontaek.woff') format('woff');
+  font-family: 'InkLiquid';
+  src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_one@1.0/InkLipquid.woff') format('woff');
   font-weight: 400;
   font-display: swap;
 }
@@ -18,7 +18,7 @@
 
 /* CSS Variables */
 :root {
-  --font-ko-main: 'KccImKwonTaek', sans-serif;
+  --font-ko-main: 'InkLiquid', sans-serif;
   --font-ko-sub: 'Cafe24Gowoonbam', sans-serif;
   --font-en-main: 'Cormorant', sans-serif;
   --color-primary: #FCFCFC;
