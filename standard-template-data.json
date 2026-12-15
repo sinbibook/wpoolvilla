@@ -1,7 +1,7 @@
 {
   "metadata": {
-    "version": "1.82.0",
-    "generatedAt": "2026-12-15T05:50:00.004931322Z",
+    "version": "1.83.0",
+    "generatedAt": "2026-12-15T05:58:11.858003113Z",
     "templateType": "fullpage_scroll",
     "propertyId": "a0c6c135-924b-4627-bc31-303bbded79a2",
     "homepageId": "5c3c5977-6247-4e43-a07f-c82001f9553f"
@@ -3615,7 +3615,7 @@
           "sections": [
             {
               "hero": {
-                "title": "속초 W풀빌라 스파",
+                "title": "속초 W 스파 풀빌라",
                 "images": [
                   {
                     "id": "01a26437-c603-7592-9a82-20a08f9dc85c",
