@@ -188,7 +188,10 @@ class FacilityMapper extends BaseDataMapper {
         if (facilityDescription) {
             const facilityPageData = this.getCurrentFacilityPageData();
             const heroTitle = facilityPageData?.sections?.[0]?.hero?.title;
-            facilityDescription.innerHTML = this._formatTextWithLineBreaks(heroTitle, '메인 소개 타이틀');
+            // 설명을 안 넣었으면(빈 값 · 줄바꿈만) 블록을 숨긴다
+            const descriptionHtml = this._formatTextWithLineBreaks(heroTitle);
+            facilityDescription.innerHTML = descriptionHtml;
+            facilityDescription.style.display = descriptionHtml ? '' : 'none';
         }
 
         // 시설 번호 매핑 (인덱스 기반)
@@ -220,11 +223,11 @@ class FacilityMapper extends BaseDataMapper {
             facility.usageGuide
         );
 
-        if (description) {
-            descriptionContainer.innerHTML = this._formatTextWithLineBreaks(description);
-        } else {
-            descriptionContainer.innerHTML = `<p>${facility.name} 상세 설명이 준비 중입니다.</p>`;
-        }
+        // 설명도 이용안내도 없으면 "준비 중" 문구 대신 시설 상세 안내 영역을 숨긴다
+        const detailWrapper = descriptionContainer.closest('.facility-details-wrapper');
+        const descriptionHtml = description ? this._formatTextWithLineBreaks(description) : '';
+        descriptionContainer.innerHTML = descriptionHtml;
+        if (detailWrapper) detailWrapper.style.display = descriptionHtml ? '' : 'none';
     }
 
     /**
@@ -514,6 +517,14 @@ class FacilityMapper extends BaseDataMapper {
 
         // 이용혜택 매핑
         this.mapBenefits(experience?.benefits);
+
+        // 세 카드가 모두 비어 숨겨졌으면 빈 여백만 남지 않도록 영역째 숨긴다
+        const additionalWrapper = this.safeSelect('.facility-additional-wrapper');
+        if (additionalWrapper) {
+            const cards = Array.from(additionalWrapper.querySelectorAll('.facility-info-card'));
+            const hasVisibleCard = cards.some(card => card.style.display !== 'none');
+            additionalWrapper.style.display = hasVisibleCard ? '' : 'none';
+        }
     }
 }
 

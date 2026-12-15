@@ -5,6 +5,7 @@
  *
  * 랜딩을 건너뛰는 경우 (쿼리 파라미터 없이 referrer 로 가른다)
  *   - 어드민 미리보기 iframe
+ *   - 어드민 미리보기 사이트의 랜딩 카드를 눌러 넘어온 경우
  *   - 같은 사이트 안에서 넘어온 경우 (헤더 로고·메뉴, 랜딩의 자기 숙소 카드)
  *   - 랜딩 카드에 등록된 연결 숙소 도메인에서 넘어온 경우
  */
@@ -20,6 +21,9 @@
         referrer = null;
     }
     if (referrer && referrer.origin === window.location.origin) return;
+    // 어드민 미리보기 사이트(템플릿 미리보기)의 랜딩 카드를 눌러 온 경우 — 미리보기에서도 카드는
+    // 실제 사이트 랜딩처럼 그 숙소 홈으로 가야 하므로 랜딩을 건너뛴다.
+    if (referrer && referrer.host.toLowerCase().replace(/^www\./, '') === 'sinbibook.github.io') return;
 
     const root = document.documentElement;
     const style = document.createElement('style');
