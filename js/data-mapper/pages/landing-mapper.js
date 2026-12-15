@@ -35,14 +35,26 @@ class LandingMapper extends BaseDataMapper {
 
     /**
      * 카드 이동 주소. 이 숙소 카드는 index.html, 연결 숙소는 저장된 도메인.
+     * 어드민 미리보기(iframe) 안에서는 이 숙소 카드도 이 숙소의 실제 도메인으로 보낸다.
      * 도메인이 없는 카드는 이동할 곳이 없으므로 null.
      * 도착한 홈이 랜딩으로 되돌아오지 않는 것은 landing-gate.js 가 referrer 로 판단한다.
      */
     _getCardHref(card) {
         const propertyId = this.safeGet(this.data, 'property.id');
-        if (propertyId && card.propertyId === propertyId) return './index.html';
+        if (propertyId && card.propertyId === propertyId) {
+            // 어드민 미리보기(iframe)에서는 상대 경로가 템플릿 견본 사이트(sinbibook.github.io/템플릿)로 열려
+            // 숙소 데이터 없는 화면이 뜬다. 미리보기에서는 이 숙소의 실제 도메인으로 보낸다.
+            if (window.top !== window.self) return this._getDomainHref(this.safeGet(this.data, 'property.domain'));
+            return './index.html';
+        }
+        return this._getDomainHref(card.domain);
+    }
 
-        const domain = this.sanitizeText(card.domain).replace(/\/+$/, '');
+    /**
+     * 숙소 도메인 → 사이트 주소. 도메인이 없으면 이동할 곳이 없으므로 null.
+     */
+    _getDomainHref(rawDomain) {
+        const domain = this.sanitizeText(rawDomain).replace(/\/+$/, '');
         if (!domain) return null;
         return `${/^https?:\/\//i.test(domain) ? domain : `https://${domain}`}/`;
     }

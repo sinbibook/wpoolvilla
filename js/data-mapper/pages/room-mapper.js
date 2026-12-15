@@ -203,7 +203,10 @@ class RoomMapper extends BaseDataMapper {
         if (roomDescription) {
             const roomPageData = this.getCurrentRoomPageData();
             const heroTitle = roomPageData?.data?.sections?.[0]?.hero?.title;
-            roomDescription.innerHTML = this._formatTextWithLineBreaks(heroTitle, '객실 설명');
+            // 설명을 안 넣었으면(빈 값 · 줄바꿈만) 블록을 숨긴다
+            const descriptionHtml = this._formatTextWithLineBreaks(heroTitle);
+            roomDescription.innerHTML = descriptionHtml;
+            roomDescription.style.display = descriptionHtml ? '' : 'none';
         }
     }
 
@@ -426,14 +429,9 @@ class RoomMapper extends BaseDataMapper {
         const galleryItem = document.createElement('div');
         galleryItem.className = 'gallery-item animate-element';
 
-        const title = document.createElement('h3');
-        title.className = 'gallery-item-title';
-        title.textContent = '이미지 설명';
-
         const img = document.createElement('img');
         ImageHelpers.applyPlaceholder(img);
 
-        galleryItem.appendChild(title);
         galleryItem.appendChild(img);
         return galleryItem;
     }
@@ -452,7 +450,10 @@ class RoomMapper extends BaseDataMapper {
         if (galleryTitle) {
             const roomPageData = this.getCurrentRoomPageData();
             const galleryTitleText = roomPageData?.data?.sections?.[0]?.gallery?.title;
-            galleryTitle.textContent = this.sanitizeText(galleryTitleText, '객실 갤러리 타이틀');
+            // 갤러리 설명을 안 넣었으면 예시 문구 대신 숨긴다
+            const galleryTitleValue = this.sanitizeText(galleryTitleText);
+            galleryTitle.textContent = galleryTitleValue;
+            galleryTitle.style.display = galleryTitleValue ? '' : 'none';
         }
 
         // 갤러리 이미지 매핑 (customFields 우선)
@@ -481,16 +482,20 @@ class RoomMapper extends BaseDataMapper {
             const galleryItem = document.createElement('div');
             galleryItem.className = 'gallery-item animate-element';
 
-            const title = document.createElement('h3');
-            title.className = 'gallery-item-title';
-            title.textContent = this.sanitizeText(image.description, '이미지 설명');
+            // 이미지 설명을 안 넣었으면 캡션(#) 자체를 만들지 않는다 (부대시설 갤러리와 같은 방식)
+            const description = this.sanitizeText(image.description);
+            if (description) {
+                const title = document.createElement('h3');
+                title.className = 'gallery-item-title';
+                title.textContent = description;
+                galleryItem.appendChild(title);
+            }
 
             const img = document.createElement('img');
             img.src = image.url;
-            img.alt = this.sanitizeText(image.description, room.name);
+            img.alt = description || room.name;
             img.loading = index === 0 ? 'eager' : 'lazy';
 
-            galleryItem.appendChild(title);
             galleryItem.appendChild(img);
             galleryContainer.appendChild(galleryItem);
         });
